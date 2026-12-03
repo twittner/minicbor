@@ -122,6 +122,7 @@ fn on_struct(inp: &mut syn::DeriveInput) -> syn::Result<proc_macro2::TokenStream
     let tag = decode_tag(&attrs);
 
     Ok(wrap_in_crate_alias(attrs.cbor_crate(), quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::Decode<'bytes, Ctx> for #name #typ_generics #where_clause {
             fn decode(__d777: &mut minicbor::Decoder<'bytes>, __ctx777: &mut Ctx) -> core::result::Result<#name #typ_generics, minicbor::decode::Error> {
                 #tag
@@ -275,6 +276,7 @@ fn on_enum(inp: &mut syn::DeriveInput) -> syn::Result<proc_macro2::TokenStream> 
     let tag = decode_tag(&enum_attrs);
 
     Ok(wrap_in_crate_alias(enum_attrs.cbor_crate(), quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::Decode<'bytes, Ctx> for #name #typ_generics #where_clause {
             fn decode(__d777: &mut minicbor::Decoder<'bytes>, __ctx777: &mut Ctx) -> core::result::Result<#name #typ_generics, minicbor::decode::Error> {
                 #tag
@@ -542,6 +544,7 @@ fn make_transparent_impl
         };
 
     Ok(quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::Decode<'bytes, Ctx> for #name #typ_generics #where_clause {
             fn decode(__d777: &mut minicbor::Decoder<'bytes>, __ctx777: &mut Ctx) -> core::result::Result<#name #typ_generics, minicbor::decode::Error> {
                 #decode_body

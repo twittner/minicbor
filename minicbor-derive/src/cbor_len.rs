@@ -65,6 +65,7 @@ fn on_struct(inp: &mut syn::DeriveInput) -> syn::Result<proc_macro2::TokenStream
     let steps = on_fields(&fields, true, attrs.encoding().unwrap_or_default())?;
 
     Ok(wrap_in_crate_alias(attrs.cbor_crate(), quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::CborLen<Ctx> for #name #typ_generics #where_clause {
             fn cbor_len(&self, __ctx777: &mut Ctx) -> usize {
                 #tag +
@@ -184,6 +185,7 @@ fn on_enum(inp: &mut syn::DeriveInput) -> syn::Result<proc_macro2::TokenStream> 
     let tag = on_tag(&enum_attrs);
 
     Ok(wrap_in_crate_alias(enum_attrs.cbor_crate(), quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::CborLen<Ctx> for #name #typ_generics #where_clause {
             fn cbor_len(&self, __ctx777: &mut Ctx) -> usize {
                 #tag +
@@ -319,6 +321,7 @@ fn make_transparent_impl
         };
 
     Ok(quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::CborLen<Ctx> for #name #typ_generics #where_clause {
             fn cbor_len(&self, __ctx777: &mut Ctx) -> usize {
                 #call

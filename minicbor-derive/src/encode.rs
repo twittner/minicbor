@@ -62,6 +62,7 @@ fn on_struct(inp: &mut syn::DeriveInput) -> syn::Result<proc_macro2::TokenStream
     let (tests, statements) = encode_fields(&fields, true, encoding, false)?;
 
     Ok(wrap_in_crate_alias(attrs.cbor_crate(), quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::Encode<Ctx> for #name #typ_generics #where_clause {
             fn encode<__W777>(&self, __e777: &mut minicbor::Encoder<__W777>, __ctx777: &mut Ctx) -> core::result::Result<(), minicbor::encode::Error<__W777::Error>>
             where
@@ -231,6 +232,7 @@ fn on_enum(inp: &mut syn::DeriveInput) -> syn::Result<proc_macro2::TokenStream> 
     let tag = encode_tag(&enum_attrs);
 
     Ok(wrap_in_crate_alias(enum_attrs.cbor_crate(), quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::Encode<Ctx> for #name #typ_generics #where_clause {
             fn encode<__W777>(&self, __e777: &mut minicbor::Encoder<__W777>, __ctx777: &mut Ctx) -> core::result::Result<(), minicbor::encode::Error<__W777::Error>>
             where
@@ -620,6 +622,7 @@ fn make_transparent_impl
         };
 
     Ok(quote! {
+        #[automatically_derived]
         impl #impl_generics minicbor::Encode<Ctx> for #name #typ_generics #where_clause {
             fn encode<__W777>(&self, __e777: &mut minicbor::Encoder<__W777>, __ctx777: &mut Ctx) -> core::result::Result<(), minicbor::encode::Error<__W777::Error>>
             where
