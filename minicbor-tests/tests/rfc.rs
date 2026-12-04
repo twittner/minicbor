@@ -67,8 +67,21 @@ fn rfc_tv_float() {
     decode("fb7ff0000000000000", std::f64::INFINITY);
     decode("fbfff0000000000000", std::f64::NEG_INFINITY);
 
+    roundtrip!(f64, "f90000", 0.0);
+    roundtrip!(f64, "f98000", -0.0);
+    roundtrip!(f64, "f93c00", 1.0);
+    roundtrip!(f64, "f93e00", 1.5);
+    roundtrip!(f64, "f97bff", 65504.0);
+    roundtrip!(f64, "f90001", 5.960464477539063e-08);
+    roundtrip!(f64, "f90400", 6.103515625e-05);
+    roundtrip!(f64, "f9c400", -4.0);
+    roundtrip!(f64, "f97c00", std::f64::INFINITY);
+    roundtrip!(f64, "f9fc00", std::f64::NEG_INFINITY);
+
     roundtrip!(f32, "fa47c35000", 100000.0);
     roundtrip!(f32, "fa7f7fffff", 3.4028234663852886e+38);
+    roundtrip!(f64, "fa47c35000", 100000.0);
+    roundtrip!(f64, "fa7f7fffff", 3.4028234663852886e+38);
     roundtrip!(f64, "fb3ff199999999999a", 1.1);
     roundtrip!(f64, "fb7e37e43c8800759c", 1.0e+300);
     roundtrip!(f64, "fbc010666666666666", -4.1);

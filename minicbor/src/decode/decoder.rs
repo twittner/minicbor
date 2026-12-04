@@ -280,7 +280,7 @@ impl<'b> Decoder<'b> {
         if 0xf9 != b {
             return Err(Error::type_mismatch(self.type_of(b)?).at(p).with_message("expected f16"))
         }
-        Ok(half::f16::from_bits(u16::from_be_bytes(self.read_array()?)).to_f32())
+        Ok(float16::f16::from_bits(u16::from_be_bytes(self.read_array()?)).to_f32())
     }
 
     /// Decode an `f32` value.

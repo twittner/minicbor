@@ -17,10 +17,11 @@ full   = ["std", "derive", "half"]
 alloc  = []
 std    = ["alloc"]
 derive = ["minicbor-derive"]
+half   = ["dep:float16"]
 
 [dependencies]
 minicbor-derive = { version = "0.19.5", path = "../minicbor-derive", optional = true }
-half            = { version = "2.4.0", default-features = false, optional = true }
+float16         = { version = "0.1.7", default-features = false, optional = true }
 
 [dev-dependencies]
 minicbor = { path = ".", features = ["std", "half"] }
