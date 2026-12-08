@@ -225,17 +225,24 @@ impl<W: Write> Encoder<W> {
     /// [1]: https://crates.io/crates/half
     #[cfg(feature = "half")]
     pub fn f16(&mut self, x: f32) -> Result<&mut Self, Error<W::Error>> {
-        let n = half::f16::from_f32(x).to_bits();
+        let n = float16::f16::from_f32(x).to_bits();
         self.put(&[SIMPLE | 25])?.put(&n.to_be_bytes()[..])
     }
 
     /// Encode an `f32` value.
     pub fn f32(&mut self, x: f32) -> Result<&mut Self, Error<W::Error>> {
+        #[cfg(feature = "half")]
+        if float16::f16::from_f32_lossless(x).is_some() {
+            return self.f16(x);
+        }
         self.put(&[SIMPLE | 26])?.put(&x.to_be_bytes()[..])
     }
 
     /// Encode an `f64` value.
     pub fn f64(&mut self, x: f64) -> Result<&mut Self, Error<W::Error>> {
+        if x as f32 as f64 == x {
+            return self.f32(x as f32);
+        }
         self.put(&[SIMPLE | 27])?.put(&x.to_be_bytes()[..])
     }
 

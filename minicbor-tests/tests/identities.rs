@@ -128,7 +128,7 @@ fn f16() {
         let mut d = Decoder::new(e.writer());
         let val = d.f16().unwrap();
         assert_eq!(d.position(), e.writer().len());
-        half::f16::from_f32(arg).to_f32().to_bits() == val.to_bits()
+        float16::f16::from_f32(arg).to_f32().to_bits() == val.to_bits()
     }
     quickcheck(property as fn(f32) -> bool)
 }
