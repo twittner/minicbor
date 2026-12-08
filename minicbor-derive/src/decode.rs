@@ -329,24 +329,32 @@ fn gen_statements(fields: &Fields, encoding: Encoding, flat: bool) -> syn::Resul
                             let __nil777: Option<#ty> = #nil;
                             __nil777.is_some()
                         } => {
+                            __d777.set_position(__p779);
                             __d777.skip()?
                         }
                     }
                 } else if is_option(&field.typ, |_| true) {
                     quote! {
-                        Err(e) if e.is_unknown_variant() => __d777.skip()?,
+                        Err(e) if e.is_unknown_variant() => {
+                            __d777.set_position(__p779);
+                            __d777.skip()?
+                        }
                     }
                 } else {
                     quote!()
                 }
             } else if is_option(&field.typ, |_| true) {
                 quote! {
-                    Err(e) if e.is_unknown_variant() => __d777.skip()?,
+                    Err(e) if e.is_unknown_variant() => {
+                        __d777.set_position(__p779);
+                        __d777.skip()?
+                    }
                 }
             } else {
                 let ty = &field.typ;
                 quote! {
                     Err(e) if e.is_unknown_variant() && <#ty as minicbor::Decode::<Ctx>>::nil().is_some() => {
+                        __d777.set_position(__p779);
                         __d777.skip()?
                     }
                 }
@@ -370,6 +378,7 @@ fn gen_statements(fields: &Fields, encoding: Encoding, flat: bool) -> syn::Resul
 
             quote! {{
                 #tag
+                let __p779 = __d777.position();
                 match #decode_fn(__d777, __ctx777) {
                     Ok(__v777) => #name = #value,
                     #unknown_var_err
